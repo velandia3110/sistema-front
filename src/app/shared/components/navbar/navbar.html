@@ -1,0 +1,23 @@
+<header class="h-14 bg-white border-b border-gray-200 flex items-center px-4 gap-4 shrink-0 z-10 shadow-sm">
+
+  <button (click)="toggleSidebar.emit()"
+    class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <div class="flex items-center gap-2">
+    <span class="text-lg">🏪</span>
+    <span class="text-base font-semibold text-indigo-600 tracking-tight">Tienda Admin</span>
+  </div>
+
+  <div class="ml-auto flex items-center gap-3">
+    <span class="text-sm text-gray-400 hidden sm:block">Panel de administración</span>
+    <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center
+                text-indigo-600 font-semibold text-sm select-none">
+      A
+    </div>
+  </div>
+
+</header>

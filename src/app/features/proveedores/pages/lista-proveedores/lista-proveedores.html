@@ -1,0 +1,72 @@
+<div class="space-y-4">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="page-title">Proveedores</h1>
+      <p class="text-sm text-gray-500">{{ proveedores().length }} registrados</p>
+    </div>
+    <button (click)="abrirCrear()" class="btn-primary">+ Nuevo proveedor</button>
+  </div>
+
+  <app-table [headers]="headers" [loading]="loading()"
+    [empty]="proveedores().length === 0" emptyMsg="Sin proveedores">
+
+    @for (p of proveedores(); track p.id) {
+      <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+        <td class="px-4 py-3 font-medium text-gray-900">{{ p.nombre }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm">{{ p.telefono }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm">{{ p.ciudad }}</td>
+        <td class="px-4 py-3">
+          <span class="badge-gray">{{ $any(p).productos?.length ?? 0 }} productos</span>
+        </td>
+        <td class="px-4 py-3">
+          <div class="flex items-center gap-3 justify-end">
+            <button (click)="abrirEditar(p)"
+              class="text-indigo-600 hover:text-indigo-800 text-xs font-medium">Editar</button>
+            <button (click)="eliminar(p.id)"
+              class="text-red-500 hover:text-red-700 text-xs font-medium">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    }
+
+  </app-table>
+
+</div>
+
+<app-modal [titulo]="editandoId() ? 'Editar proveedor' : 'Nuevo proveedor'"
+  [visible]="modalAbierto()" (cerrar)="modalAbierto.set(false)">
+
+  <div [formGroup]="form" class="space-y-4">
+
+    <div>
+      <label class="label">Nombre *</label>
+      <input formControlName="nombre" class="input-field" [class.input-error]="err('nombre')" />
+      @if (err('nombre')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+    </div>
+
+    <div>
+      <label class="label">Teléfono *</label>
+      <input formControlName="telefono" class="input-field" [class.input-error]="err('telefono')" />
+      @if (err('telefono')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+    </div>
+
+    <div>
+      <label class="label">Ciudad *</label>
+      <input formControlName="ciudad" class="input-field" [class.input-error]="err('ciudad')" />
+      @if (err('ciudad')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <button type="button" (click)="modalAbierto.set(false)" class="btn-secondary">Cancelar</button>
+      <button type="button" (click)="guardar()" class="btn-primary" [disabled]="guardando()">
+        @if (guardando()) {
+          <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        }
+        Guardar
+      </button>
+    </div>
+
+  </div>
+
+</app-modal>

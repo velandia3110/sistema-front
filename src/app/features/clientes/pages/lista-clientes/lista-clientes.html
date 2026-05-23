@@ -1,0 +1,93 @@
+<div class="space-y-4">
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <h1 class="page-title">Clientes</h1>
+      <p class="text-sm text-gray-500">{{ clientes().length }} registrados</p>
+    </div>
+    <button (click)="abrirCrear()" class="btn-primary">+ Nuevo cliente</button>
+  </div>
+
+  <input type="text" placeholder="Buscar por nombre o cédula…"
+    class="input-field max-w-sm"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)" />
+
+  <app-table [headers]="headers" [loading]="loading()"
+    [empty]="filtrados.length === 0" emptyMsg="Sin clientes">
+
+    @for (c of filtrados; track c.id) {
+      <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+        <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ c.cedula }}</td>
+        <td class="px-4 py-3 font-medium text-gray-900">{{ c.nombre }} {{ c.apellido }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm">{{ c.telefono }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm">{{ c.correo }}</td>
+        <td class="px-4 py-3">
+          <div class="flex items-center gap-3 justify-end">
+            <button (click)="abrirEditar(c)"
+              class="text-indigo-600 hover:text-indigo-800 text-xs font-medium">Editar</button>
+            <button (click)="eliminar(c.id)"
+              class="text-red-500 hover:text-red-700 text-xs font-medium">Eliminar</button>
+          </div>
+        </td>
+      </tr>
+    }
+
+  </app-table>
+
+</div>
+
+<!-- Modal crear/editar -->
+<app-modal [titulo]="editandoId() ? 'Editar cliente' : 'Nuevo cliente'"
+  [visible]="modalAbierto()" (cerrar)="modalAbierto.set(false)">
+
+  <div [formGroup]="form" class="space-y-4">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+      <div>
+        <label class="label">Cédula *</label>
+        <input formControlName="cedula" class="input-field" [class.input-error]="err('cedula')" />
+        @if (err('cedula')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+      </div>
+
+      <div>
+        <label class="label">Nombre *</label>
+        <input formControlName="nombre" class="input-field" [class.input-error]="err('nombre')" />
+        @if (err('nombre')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+      </div>
+
+      <div>
+        <label class="label">Apellido *</label>
+        <input formControlName="apellido" class="input-field" [class.input-error]="err('apellido')" />
+        @if (err('apellido')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+      </div>
+
+      <div>
+        <label class="label">Teléfono *</label>
+        <input formControlName="telefono" class="input-field" [class.input-error]="err('telefono')" />
+        @if (err('telefono')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="label">Correo *</label>
+        <input type="email" formControlName="correo" class="input-field"
+          [class.input-error]="err('correo')" />
+        @if (err('correo')) { <p class="text-xs text-red-500 mt-1">Correo inválido</p> }
+      </div>
+
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+      <button type="button" (click)="modalAbierto.set(false)" class="btn-secondary">Cancelar</button>
+      <button type="button" (click)="guardar()" class="btn-primary" [disabled]="guardando()">
+        @if (guardando()) {
+          <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        }
+        Guardar
+      </button>
+    </div>
+
+  </div>
+
+</app-modal>

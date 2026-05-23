@@ -1,0 +1,89 @@
+<div class="max-w-2xl space-y-5">
+
+  <div class="flex items-center justify-between">
+    <h1 class="page-title">Resumen de venta</h1>
+    <a routerLink="/ventas/crear" class="btn-secondary">Nueva venta</a>
+  </div>
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (resumen()) {
+
+    <!-- Cliente -->
+    <div class="card p-5">
+      <h2 class="font-semibold text-gray-700 mb-3 text-sm uppercase tracking-wide">Cliente</h2>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <div><span class="text-gray-500">Nombre:</span>
+          <span class="ml-1 font-medium text-gray-900">{{ resumen()!.cliente.nombre }}</span></div>
+        <div><span class="text-gray-500">Cédula:</span>
+          <span class="ml-1 font-mono text-gray-700">{{ resumen()!.cliente.cedula }}</span></div>
+        <div><span class="text-gray-500">Teléfono:</span>
+          <span class="ml-1 text-gray-700">{{ resumen()!.cliente.telefono }}</span></div>
+        <div><span class="text-gray-500">Correo:</span>
+          <span class="ml-1 text-gray-700">{{ resumen()!.cliente.correo }}</span></div>
+      </div>
+    </div>
+
+    <!-- Productos -->
+    <div class="card overflow-hidden">
+      <div class="px-5 py-3 border-b border-gray-100">
+        <h2 class="font-semibold text-gray-700 text-sm uppercase tracking-wide">Productos</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-gray-100 bg-gray-50 text-left text-xs">
+              <th class="px-4 py-3 font-semibold text-gray-500 uppercase">Producto</th>
+              <th class="px-4 py-3 font-semibold text-gray-500 uppercase text-right">Cant.</th>
+              <th class="px-4 py-3 font-semibold text-gray-500 uppercase text-right">Precio</th>
+              <th class="px-4 py-3 font-semibold text-gray-500 uppercase text-right">Impuesto</th>
+              <th class="px-4 py-3 font-semibold text-gray-500 uppercase text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of resumen()!.productos; track p.codigo) {
+              <tr class="border-b border-gray-50">
+                <td class="px-4 py-3">
+                  <p class="font-medium text-gray-900">{{ p.nombre }}</p>
+                  <p class="text-xs text-gray-400 font-mono">{{ p.codigo }}</p>
+                </td>
+                <td class="px-4 py-3 text-right text-gray-700">{{ p.cantidad }}</td>
+                <td class="px-4 py-3 text-right text-gray-700">{{ fmt(p.precioUnitario) }}</td>
+                <td class="px-4 py-3 text-right text-amber-600">{{ fmt(p.totalImpuesto) }}</td>
+                <td class="px-4 py-3 text-right font-semibold text-gray-900">{{ fmt(p.total) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Totales finales -->
+      <div class="px-4 py-4 border-t border-gray-100 bg-gray-50 flex justify-end">
+        <div class="space-y-1.5 text-sm w-60">
+          <div class="flex justify-between text-gray-600">
+            <span>Subtotal</span>
+            <span>{{ fmt(resumen()!.resumen.subtotal) }}</span>
+          </div>
+          <div class="flex justify-between text-amber-600">
+            <span>Impuestos</span>
+            <span>{{ fmt(resumen()!.resumen.totalImpuesto) }}</span>
+          </div>
+          <div class="flex justify-between font-bold text-gray-900 text-base
+                      pt-1.5 border-t border-gray-200">
+            <span>Total</span>
+            <span class="text-indigo-600">{{ fmt(resumen()!.resumen.total) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticket info -->
+    <p class="text-xs text-gray-400 text-center">
+      Venta #{{ resumen()!.ventaId }} · {{ resumen()!.fecha | date:'medium' }}
+    </p>
+
+  } @else {
+    <p class="text-center text-gray-400 py-12">No se encontró el resumen</p>
+  }
+
+</div>
