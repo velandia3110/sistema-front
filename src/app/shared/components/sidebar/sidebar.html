@@ -15,7 +15,7 @@
           <button (click)="toggle(item.label)"
             class="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700
                    rounded-lg hover:bg-gray-50 transition-colors">
-            <span>{{ item.icon }}</span>
+            <lucide-icon [img]="item.icon"></lucide-icon>
             <span class="flex-1 text-left font-medium">{{ item.label }}</span>
             <svg class="w-4 h-4 text-gray-400 transition-transform duration-200"
               [class.rotate-90]="expanded[item.label]"
@@ -44,11 +44,10 @@
           [routerLinkActiveOptions]="{ exact: item.path === '/dashboard' }"
           class="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700
                  rounded-lg hover:bg-gray-50 transition-colors font-medium">
-          <span>{{ item.icon }}</span>
+          <lucide-icon [img]="item.icon"></lucide-icon>
           <span>{{ item.label }}</span>
         </a>
       }
-
     }
   </nav>
 

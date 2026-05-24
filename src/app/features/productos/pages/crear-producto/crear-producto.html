@@ -1,10 +1,11 @@
 <div class="max-w-2xl space-y-5">
 
-  <!-- Header -->
   <div class="flex items-center gap-3">
-    <a routerLink="/productos" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 transition-colors">
+    <a routerLink="/productos"
+      class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 transition-colors">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 19l-7-7 7-7"/>
       </svg>
     </a>
     <h1 class="page-title">Nuevo producto</h1>
@@ -13,19 +14,27 @@
   <div class="card p-6" [formGroup]="form">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-      <!-- Código -->
-      <div>
-        <label class="label">Código *</label>
-        <input formControlName="codigo" class="input-field"
-          [class.input-error]="err('codigo')" placeholder="PRD-001" />
-        @if (err('codigo')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
+      <!-- Código automático -->
+      <div class="sm:col-span-2">
+        <label class="label">Código (generado automáticamente)</label>
+        <div class="flex items-center gap-3">
+          <input formControlName="codigo"
+            class="input-field bg-gray-50 text-gray-500 font-mono" readonly />
+          <button type="button" (click)="generarCodigoManual()"
+            class="btn-secondary shrink-0 text-xs">
+            <lucide-icon [img]="icon.regenerar" class="w-4 h-4" />
+          </button>
+        </div>
+        <p class="text-xs text-gray-400 mt-1">
+          Se genera automáticamente según la categoría seleccionada
+        </p>
       </div>
 
       <!-- Nombre -->
       <div>
         <label class="label">Nombre *</label>
         <input formControlName="nombre" class="input-field"
-          [class.input-error]="err('nombre')" placeholder="Nombre del producto" />
+          [class.input-error]="err('nombre')" placeholder="Ej: Resma de papel" />
         @if (err('nombre')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
       </div>
 
@@ -42,12 +51,12 @@
         @if (err('categoriaId')) { <p class="text-xs text-red-500 mt-1">Requerido</p> }
       </div>
 
-      <!-- Empaque -->
+      <!-- Tipo empaque — valores con tilde -->
       <div>
         <label class="label">Tipo de empaque *</label>
         <select formControlName="tipoEmpaque" class="input-field">
-          @for (e of empaques; track e) {
-            <option [value]="e" class="capitalize">{{ e }}</option>
+          @for (e of empaques; track e.valor) {
+            <option [value]="e.valor">{{ e.label }}</option>
           }
         </select>
       </div>
@@ -68,24 +77,25 @@
         @if (err('peso')) { <p class="text-xs text-red-500 mt-1">Peso inválido</p> }
       </div>
 
-      <!-- Cantidad -->
+      <!-- Cantidad almacenada — nombre correcto del campo -->
       <div>
         <label class="label">Cantidad inicial</label>
-        <input type="number" formControlName="cantidad" class="input-field" min="0" />
+        <input type="number" formControlName="cantidadAlmacenada"
+          class="input-field" min="0" placeholder="0" />
       </div>
 
     </div>
 
     <!-- Proveedores -->
     @if (proveedores().length > 0) {
-      <div class="mt-4">
+      <div class="mt-5">
         <label class="label">Proveedores (opcional)</label>
         <div class="flex flex-wrap gap-2 mt-1">
           @for (p of proveedores(); track p.id) {
             <button type="button" (click)="toggleProveedor(p.id)"
               [class]="isSelected(p.id)
-                ? 'px-3 py-1.5 text-sm rounded-lg bg-indigo-600 text-white font-medium'
-                : 'px-3 py-1.5 text-sm rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                ? 'px-3 py-1.5 text-sm rounded-lg bg-indigo-600 text-white font-medium transition-all'
+                : 'px-3 py-1.5 text-sm rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all'">
               {{ p.nombre }}
             </button>
           }
@@ -98,11 +108,13 @@
       <a routerLink="/productos" class="btn-secondary">Cancelar</a>
       <button type="button" (click)="submit()" class="btn-primary" [disabled]="loading()">
         @if (loading()) {
-          <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <span class="w-4 h-4 border-2 border-white border-t-transparent
+                       rounded-full animate-spin"></span>
         }
-        Guardar
+        Guardar producto
       </button>
     </div>
+
   </div>
 
 </div>

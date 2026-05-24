@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink }   from '@angular/router';
 import { VentaService } from '../../services/venta';
-import { ResumenVenta } from '../../../../shared/interfaces/venta.interface';
+import { ResumenVentaDTO } from '../../../../shared/interfaces/venta.interface';
 import { Loading }      from '../../../../shared/components/loading/loading';
 
 @Component({
@@ -16,7 +16,7 @@ export class ResumenVenta implements OnInit {
 
   private svc = inject(VentaService);
 
-  resumen = signal<ResumenVenta | null>(null);
+  resumen = signal<ResumenVentaDTO | null>(null);
   loading = signal(true);
 
   ngOnInit() {
@@ -26,7 +26,7 @@ export class ResumenVenta implements OnInit {
     });
   }
 
-  fmt(v: number) {
+  fmt(v: number): string {
     return new Intl.NumberFormat('es-CO', {
       style: 'currency', currency: 'COP', minimumFractionDigits: 0
     }).format(v);

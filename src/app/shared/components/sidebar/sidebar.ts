@@ -1,31 +1,41 @@
 import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { LucideAngularModule } from 'lucide-angular/src/icons';
+import {
+  LayoutDashboard,
+  Package,
+  Users,
+  Factory,
+  ShoppingCart,
+  LineChart
+} from 'lucide';
+
 
 interface NavItem {
   label: string;
   path: string;
-  icon: string;
-  children?: { label: string; path: string }[];
+  icon?: any;
+  children?: NavItem[];
 }
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, CommonModule],
+  imports: [RouterLink, RouterLinkActive, CommonModule, LucideAngularModule],
   templateUrl: './sidebar.html',
 })
 export class Sidebar {
   open = input(true);
 
   nav: NavItem[] = [
-    { label: 'Dashboard',   path: '/dashboard',   icon: '📊' },
-    { label: 'Productos',   path: '/productos',   icon: '📦' },
-    { label: 'Clientes',    path: '/clientes',    icon: '👥' },
-    { label: 'Proveedores', path: '/proveedores', icon: '🏭' },
-    { label: 'Ventas',      path: '/ventas/crear', icon: '🛒' },
+    { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { label: 'Productos', path: '/productos', icon: Package },
+    { label: 'Clientes', path: '/clientes', icon: Users },
+    { label: 'Proveedores', path: '/proveedores', icon: Factory },
+    { label: 'Ventas', path: '/ventas/crear', icon: ShoppingCart },
     {
-      label: 'Reportes', path: '', icon: '📈',
+      label: 'Reportes', path: '', icon: LineChart,
       children: [
         { label: 'Clientes frecuentes', path: '/reportes/clientes-frecuentes' },
       ]

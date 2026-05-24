@@ -1,27 +1,55 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ProductoService } from '../../services/producto';
-import { Producto } from '../../../../shared/interfaces/producto.interface';
-import { Loading } from '../../../../shared/components/loading/loading';
-import { Table }   from '../../../../shared/components/table/table';
+import { ApiService }      from '../../../../core/services/api';
+import { Producto }        from '../../../../shared/interfaces/producto.interface';
+import { Categoria }       from '../../../../shared/interfaces/categoria.interface';
+import { Loading }         from '../../../../shared/components/loading/loading';
+import { Table }           from '../../../../shared/components/table/table';
+import { Modal }           from '../../../../shared/components/modal/modal';
+import { EMPAQUES }        from '../../../../shared/enums/empaques.enum';
 
 @Component({
   selector: 'app-lista-productos',
   standalone: true,
-  imports: [CommonModule, RouterLink, Loading, Table],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, Loading, Table, Modal],
   templateUrl: './lista-productos.html',
 })
 export class ListaProductos implements OnInit {
   private svc = inject(ProductoService);
+  private api = inject(ApiService);
+  private fb  = inject(FormBuilder);
 
-  productos = signal<Producto[]>([]);
-  loading   = signal(true);
-  search    = signal('');
+  productos    = signal<Producto[]>([]);
+  categorias   = signal<Categoria[]>([]);
+  loading      = signal(true);
+  search       = signal('');
+  modalAbierto = signal(false);
+  guardando    = signal(false);
+  editandoId   = signal<number | null>(null);
 
-  headers = ['Código', 'Nombre', 'Categoría', 'Precio', 'Stock', 'Empaque', ''];
+  empaques = EMPAQUES;
+  headers  = ['Código', 'Nombre', 'Categoría', 'Precio', 'Stock', ''];
 
-  ngOnInit() { this.cargar(); }
+  formEditar = this.fb.group({
+    codigo:             [{ value: '', disabled: true }],
+    nombre:             ['', Validators.required],
+    peso:               [null as number | null, [Validators.required, Validators.min(0.001)]],
+    cantidadAlmacenada: [0,  [Validators.required, Validators.min(0)]],
+    tipoEmpaque:        ['cartón', Validators.required],
+    precioUnitario:     [null as number | null, [Validators.required, Validators.min(0)]],
+    categoriaId:        [null as number | null, Validators.required],
+  });
+
+  ngOnInit() {
+    // Carga categorías y productos en paralelo
+    this.api.get<Categoria[]>('/categorias').subscribe({
+      next: c => this.categorias.set(c),
+    });
+    this.cargar();
+  }
 
   cargar() {
     this.loading.set(true);
@@ -39,9 +67,62 @@ export class ListaProductos implements OnInit {
     );
   }
 
+  abrirEditar(p: Producto) {
+    this.editandoId.set(p.id);
+
+    const catId = p.categoriaId
+      ? Number(p.categoriaId)
+      : p.categoria?.id
+        ? Number(p.categoria.id)
+        : null;
+
+    this.formEditar.reset();
+
+    setTimeout(() => {
+      this.formEditar.patchValue({
+        codigo:             p.codigo,
+        nombre:             p.nombre,
+        peso:               Number(p.peso),
+        cantidadAlmacenada: Number(p.cantidadAlmacenada),
+        tipoEmpaque:        p.tipoEmpaque,
+        precioUnitario:     Number(p.precioUnitario),
+        categoriaId:        catId,
+      });
+    }, 0);
+
+    this.modalAbierto.set(true);
+  }
+  
+  compararNumeros(a: any, b: any): boolean {
+    return Number(a) === Number(b);
+  }
+
+  guardarEdicion() {
+    if (this.formEditar.invalid) { this.formEditar.markAllAsTouched(); return; }
+    const id = this.editandoId();
+    if (!id) return;
+    this.guardando.set(true);
+
+    const { codigo, ...resto } = this.formEditar.getRawValue();
+
+    this.svc.actualizar(id, resto as any).subscribe({
+      next: () => {
+        this.modalAbierto.set(false);
+        this.guardando.set(false);
+        this.cargar();
+      },
+      error: () => this.guardando.set(false),
+    });
+  }
+
   eliminar(id: number) {
     if (!confirm('¿Eliminar este producto?')) return;
     this.svc.eliminar(id).subscribe({ next: () => this.cargar() });
+  }
+
+  errE(f: string): boolean {
+    const c = this.formEditar.get(f);
+    return !!(c?.invalid && c.touched);
   }
 
   fmt(v: number) {
