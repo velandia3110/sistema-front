@@ -7,70 +7,93 @@
 
   <!-- Top cliente -->
   @if (top()) {
-    <div class="card p-5 border-l-4 border-indigo-500">
-      <p class="text-xs text-indigo-600 font-semibold uppercase tracking-wide mb-2">
-        🏆 Cliente más frecuente
+  <div class="card p-5 border-l-4 border-indigo-500">
+
+    <div class="flex items-center gap-2 mb-2">
+      <lucide-icon [img]="icon.trophy" class="w-5 h-5 text-yellow-500">
+      </lucide-icon>
+
+      <p class="text-xs text-indigo-600 font-semibold uppercase tracking-wide">
+        Cliente más frecuente
       </p>
-      <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-xl shrink-0">👤</div>
-        <div>
-          <p class="font-bold text-gray-900 text-lg">
-            {{ top()!.nombre }} {{ top()!.apellido }}
-          </p>
-          <p class="text-sm text-gray-500">
-            {{ top()!.totalCompras }} compras ·
-            <span class="text-indigo-600 font-medium">{{ fmt(top()!.totalGastado) }}</span>
-          </p>
-        </div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-xl">
+        👤
+      </div>
+
+      <div>
+        <p class="font-bold text-gray-900 text-lg">
+          {{ top()!.nombre }} {{ top()!.apellido }}
+        </p>
+
+        <p class="text-sm text-gray-500">
+          {{ top()!.totalCompras }} compras ·
+          <span class="text-indigo-600 font-medium">
+            {{ fmt(top()!.totalGastado) }}
+          </span>
+        </p>
       </div>
     </div>
+
+  </div>
   }
 
   <!-- Tabla frecuentes -->
   <div>
     <h2 class="font-semibold text-gray-800 mb-3">Todos los clientes con compras</h2>
-    <app-table [headers]="headers" [loading]="loading()"
-      [empty]="frecuentes().length === 0" emptyMsg="Sin datos">
-      @for (c of frecuentes(); track c.clienteId; let i = $index) {
-        <tr class="border-b border-gray-50 hover:bg-gray-50">
-          <td class="px-4 py-3">
-            <div class="flex items-center gap-3">
-              <span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center
-                           text-xs font-bold text-gray-500 shrink-0">
-                {{ i + 1 }}
-              </span>
-              <span class="font-medium text-gray-900">{{ c.nombre }} {{ c.apellido }}</span>
-            </div>
-          </td>
-          <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ c.clienteId }}</td>
-          <td class="px-4 py-3">
-            <span class="badge-blue">{{ c.totalCompras }}</span>
-          </td>
-          <td class="px-4 py-3 font-semibold text-gray-900">{{ fmt(c.totalGastado) }}</td>
-        </tr>
+    <app-table [headers]="headers" [loading]="loading()" [empty]="frecuentes().length === 0" emptyMsg="Sin datos">
+      @for (c of frecuentes(); track c.id; let i = $index) {
+      <tr class="border-b border-gray-50 hover:bg-gray-50">
+        <td class="px-4 py-3">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center
+                     text-xs font-bold text-gray-500 shrink-0">
+              {{ i + 1 }}
+            </span>
+            <span class="font-medium text-gray-900">
+              {{ c.nombre }} {{ c.apellido }}
+            </span>
+          </div>
+        </td>
+        <td class="px-4 py-3">
+          <span class="badge-blue">
+            {{ c.id }}
+          </span>
+        </td>
+        <td class="px-4 py-3">
+          <span class="badge-blue">
+            {{ c.totalCompras }}
+          </span>
+        </td>
+
+        <td class="px-4 py-3 font-semibold text-gray-900">
+          {{ fmt(c.totalGastado) }}
+        </td>
+      </tr>
       }
     </app-table>
   </div>
 
   <!-- Tabla una sola compra -->
   @if (unaCompra().length > 0) {
-    <div>
-      <h2 class="font-semibold text-gray-800 mb-3">
-        Clientes que compraron solo una vez
-        <span class="badge-yellow ml-2">{{ unaCompra().length }}</span>
-      </h2>
-      <app-table [headers]="headers" [loading]="false"
-        [empty]="unaCompra().length === 0" emptyMsg="Ninguno">
-        @for (c of unaCompra(); track c.clienteId) {
-          <tr class="border-b border-gray-50 hover:bg-gray-50">
-            <td class="px-4 py-3 font-medium text-gray-900">{{ c.nombre }} {{ c.apellido }}</td>
-            <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ c.clienteId }}</td>
-            <td class="px-4 py-3"><span class="badge-gray">1</span></td>
-            <td class="px-4 py-3 text-gray-700">{{ fmt(c.totalGastado) }}</td>
-          </tr>
-        }
-      </app-table>
-    </div>
+  <div>
+    <h2 class="font-semibold text-gray-800 mb-3">
+      Clientes que compraron solo una vez
+      <span class="badge-yellow ml-2">{{ unaCompra().length }}</span>
+    </h2>
+    <app-table [headers]="headers" [loading]="false" [empty]="unaCompra().length === 0" emptyMsg="Ninguno">
+      @for (c of unaCompra(); track c.id) {
+      <tr class="border-b border-gray-50 hover:bg-gray-50">
+        <td class="px-4 py-3 font-medium text-gray-900">{{ c.nombre }} {{ c.apellido }}</td>
+        <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ c.id }}</td>
+        <td class="px-4 py-3"><span class="badge-gray">1</span></td>
+        <td class="px-4 py-3 text-gray-700">{{ fmt(c.totalGastado) }}</td>
+      </tr>
+      }
+    </app-table>
+  </div>
   }
 
 </div>

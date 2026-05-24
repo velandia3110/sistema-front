@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 
 
 export interface ClienteFrecuente {
-  clienteId: number;
+  id: number;
   nombre: string;
   apellido: string;
   totalCompras: number;
@@ -20,38 +20,39 @@ interface ApiResponse<T> {
 @Injectable({ providedIn: 'root' })
 export class ReporteService {
   constructor(private api: ApiService) { }
-  /* 
-    clientesFrecuentes(): Observable<ClienteFrecuente[]> {
-      return this.api.get<ApiResponse<any[]>>('/reportes/clientes-frecuentes').pipe(
-        map(res => res?.data || []),
-        map(lista => lista.map(raw => ({
-          clienteId: raw.id,
+
+  clientesFrecuentes(): Observable<ClienteFrecuente[]> {
+    return this.api.get<any[]>('/reportes/clientes-mas-compras').pipe(
+      map(lista =>
+        lista.map(raw => ({
+          id: raw.id,
           nombre: raw.nombre,
           apellido: raw.apellido,
           totalCompras: raw.cantidadCompras,
           totalGastado: raw.totalGastado
-        })))
-      );
-    }
-  
-    clientesUnaCompra(): Observable<ClienteFrecuente[]> {
-      return this.api.get<ApiResponse<any[]>>('/reportes/clientes-una-compra').pipe(
-        map(res => res?.data || []),
-        map(lista => lista.map(raw => ({
-          clienteId: raw.id,
+        }))
+      )
+    );
+  }
+
+  clientesUnaCompra(): Observable<ClienteFrecuente[]> {
+    return this.api.get<any[]>('/reportes/clientes-compra-unica').pipe(
+      map(lista =>
+        lista.map(raw => ({
+          id: raw.id,
           nombre: raw.nombre,
           apellido: raw.apellido,
           totalCompras: raw.cantidadCompras,
           totalGastado: raw.totalGastado
-        })))
-      );
-    } */
+        }))
+      )
+    );
+  }
 
   clienteMasFrecuente(): Observable<ClienteFrecuente | null> {
     return this.api.get<any>('/reportes/cliente-mas-frecuente').pipe(
-      // Toma el objeto directamente, no busques "data"
       map(raw => raw ? {
-        clienteId: raw.id,
+        id: raw.id,
         nombre: raw.nombre,
         apellido: raw.apellido,
         totalCompras: raw.cantidadCompras,
