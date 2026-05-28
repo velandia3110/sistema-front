@@ -17,42 +17,51 @@
     [empty]="filtrados.length === 0" emptyMsg="Sin productos encontrados">
 
     @for (p of filtrados; track p.id) {
-      <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+      <tr class="border-b border-gray-50 hover:bg-indigo-50/50 transition-all duration-300 hover:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] cursor-pointer group">
 
-        <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ p.codigo }}</td>
+        <td class="px-4 py-3 font-mono text-gray-500 text-xs group-hover:text-indigo-600 transition-colors">{{ p.codigo }}</td>
 
-        <td class="px-4 py-3">
-          <p class="font-medium text-gray-900">{{ p.nombre }}</p>
-          <p class="text-xs text-gray-400 mt-0.5">{{ p.peso }} kg · {{ p.tipoEmpaque }}</p>
+        <td class="px-4 py-3 flex items-center gap-3">
+          @if (p.imagenUrl) {
+            <img [src]="baseUrl + p.imagenUrl" alt="img" class="w-10 h-10 rounded-lg object-cover bg-gray-100 shadow-sm" />
+          } @else {
+            <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          }
+          <div>
+            <p class="font-medium text-gray-900 group-hover:text-indigo-700 transition-colors">{{ p.nombre }}</p>
+            <p class="text-xs text-gray-400 mt-0.5 group-hover:text-gray-600 transition-colors">{{ p.peso }} kg · {{ p.tipoEmpaque }}</p>
+          </div>
         </td>
 
         <td class="px-4 py-3">
-          <span class="badge-blue">{{ p.categoria?.nombre }}</span>
+          <span class="badge-blue transition-all duration-300 group-hover:shadow-sm">{{ p.categoria?.nombre }}</span>
         </td>
 
-        <td class="px-4 py-3 font-medium text-gray-700">{{ fmt(p.precioUnitario) }}</td>
+        <td class="px-4 py-3 font-medium text-gray-700 group-hover:text-gray-900 transition-colors">{{ fmt(p.precioUnitario) }}</td>
 
         <td class="px-4 py-3">
           @if (p.alertaStock) {
             <div class="flex flex-col gap-0.5">
-              <span class="badge-red">⚠ {{ p.cantidadAlmacenada }} unid.</span>
-              <span class="text-[10px] text-amber-600 font-medium leading-tight">
+              <span class="badge-red transition-all duration-300 group-hover:shadow-sm">⚠ {{ p.cantidadAlmacenada }} unid.</span>
+              <span class="text-[10px] text-amber-600 font-medium leading-tight group-hover:text-amber-700 transition-colors">
                 {{ p.mensajeStock }}
               </span>
             </div>
           } @else {
-            <span class="badge-green">{{ p.cantidadAlmacenada }} unid.</span>
+            <span class="badge-green transition-all duration-300 group-hover:shadow-sm">{{ p.cantidadAlmacenada }} unid.</span>
           }
         </td>
 
         <td class="px-4 py-3">
-          <div class="flex items-center gap-3 justify-end">
+          <div class="flex items-center gap-3 justify-end opacity-70 group-hover:opacity-100 transition-opacity">
             <button (click)="abrirEditar(p)"
-              class="text-indigo-600 hover:text-indigo-800 text-xs font-medium transition-colors">
+              class="text-indigo-600 hover:text-indigo-800 hover:bg-indigo-100 px-2 py-1 rounded-md transition-all duration-200 text-xs font-medium transform hover:scale-105">
               Editar
             </button>
             <button (click)="eliminar(p.id)"
-              class="text-red-500 hover:text-red-700 text-xs font-medium transition-colors">
+              class="text-red-500 hover:text-red-700 hover:bg-red-100 px-2 py-1 rounded-md transition-all duration-200 text-xs font-medium transform hover:scale-105">
               Eliminar
             </button>
           </div>
@@ -128,6 +137,12 @@
         <label class="label">Cantidad en stock</label>
         <input type="number" formControlName="cantidadAlmacenada"
           class="input-field" min="0" />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="label">Cambiar Imagen</label>
+        <input type="file" (change)="onFileSelected($event)" accept="image/jpeg, image/png, image/webp"
+          class="input-field file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
       </div>
 
     </div>

@@ -72,12 +72,34 @@ export class CrearProducto implements OnInit {
     return (this.form.value.proveedorIds ?? []).includes(id);
   }
 
+  selectedFile = signal<File | null>(null);
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile.set(file);
+    }
+  }
+
   submit() {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.loading.set(true);
     const payload = this.form.getRawValue();
     this.svc.crear(payload as any).subscribe({
-      next: () => this.router.navigate(['/productos']),
+      next: (prod: any) => {
+        const file = this.selectedFile();
+        if (file && prod.id) {
+          this.svc.subirImagen(prod.id, file).subscribe({
+            next: () => this.router.navigate(['/productos']),
+            error: () => {
+              alert('Producto creado pero hubo un error al subir la imagen.');
+              this.loading.set(false);
+            }
+          });
+        } else {
+          this.router.navigate(['/productos']);
+        }
+      },
       error: () => this.loading.set(false),
     });
   }

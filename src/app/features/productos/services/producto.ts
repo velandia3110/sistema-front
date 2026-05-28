@@ -17,4 +17,9 @@ export class ProductoService {
   agregarProveedor(pId: number, provId: number) {
     return this.api.post<void>(`${this.path}/${pId}/proveedores/${provId}`, {});
   }
+  subirImagen(id: number, file: File) {
+    const formData = new FormData();
+    formData.append('imagen', file);
+    return this.api.patch<Producto>(`${this.path}/${id}/imagen`, formData);
+  }
 }

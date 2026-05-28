@@ -25,6 +25,10 @@ export class ApiService {
     return this.http.put<ApiResponse<T>>(path, body).pipe(map(r => r.data));
   }
 
+  patch<T>(path: string, body: unknown): Observable<T> {
+    return this.http.patch<ApiResponse<T>>(path, body).pipe(map(r => r.data));
+  }
+
   delete<T>(path: string): Observable<T> {
     return this.http.delete<ApiResponse<T>>(path).pipe(map(r => r.data));
   }

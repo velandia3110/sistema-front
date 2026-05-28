@@ -14,6 +14,7 @@ export interface Producto {
   categoria?: Categoria;
   alertaStock?: boolean;
   mensajeStock?: string | null;
+  imagenUrl?: string;
 }
 
 export interface CrearProductoDto {
@@ -25,4 +26,5 @@ export interface CrearProductoDto {
   precioUnitario: number;
   categoriaId: number;
   proveedorIds?: number[];
+  imagenUrl?: string;
 }

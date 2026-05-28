@@ -17,17 +17,17 @@
     [empty]="filtrados.length === 0" emptyMsg="Sin clientes">
 
     @for (c of filtrados; track c.id) {
-      <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
-        <td class="px-4 py-3 font-mono text-gray-500 text-xs">{{ c.cedula }}</td>
-        <td class="px-4 py-3 font-medium text-gray-900">{{ c.nombre }} {{ c.apellido }}</td>
-        <td class="px-4 py-3 text-gray-600 text-sm">{{ c.telefono }}</td>
-        <td class="px-4 py-3 text-gray-600 text-sm">{{ c.correo }}</td>
+      <tr class="border-b border-gray-50 hover:bg-indigo-50/50 transition-all duration-300 hover:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] cursor-pointer group">
+        <td class="px-4 py-3 font-mono text-gray-500 text-xs group-hover:text-indigo-600 transition-colors">{{ c.cedula }}</td>
+        <td class="px-4 py-3 font-medium text-gray-900 group-hover:text-indigo-700 transition-colors">{{ c.nombre }} {{ c.apellido }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm group-hover:text-gray-900 transition-colors">{{ c.telefono }}</td>
+        <td class="px-4 py-3 text-gray-600 text-sm group-hover:text-gray-900 transition-colors">{{ c.correo }}</td>
         <td class="px-4 py-3">
-          <div class="flex items-center gap-3 justify-end">
+          <div class="flex items-center gap-3 justify-end opacity-70 group-hover:opacity-100 transition-opacity">
             <button (click)="abrirEditar(c)"
-              class="text-indigo-600 hover:text-indigo-800 text-xs font-medium">Editar</button>
+              class="text-indigo-600 hover:text-indigo-800 hover:bg-indigo-100 px-2 py-1 rounded-md transition-all duration-200 text-xs font-medium transform hover:scale-105">Editar</button>
             <button (click)="eliminar(c.id)"
-              class="text-red-500 hover:text-red-700 text-xs font-medium">Eliminar</button>
+              class="text-red-500 hover:text-red-700 hover:bg-red-100 px-2 py-1 rounded-md transition-all duration-200 text-xs font-medium transform hover:scale-105">Eliminar</button>
           </div>
         </td>
       </tr>

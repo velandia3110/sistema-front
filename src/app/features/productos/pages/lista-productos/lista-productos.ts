@@ -67,8 +67,19 @@ export class ListaProductos implements OnInit {
     );
   }
 
+  baseUrl = 'http://localhost:3000';
+  selectedFile = signal<File | null>(null);
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile.set(file);
+    }
+  }
+
   abrirEditar(p: Producto) {
     this.editandoId.set(p.id);
+    this.selectedFile.set(null); // Resetear archivo
 
     const catId = p.categoriaId
       ? Number(p.categoriaId)
@@ -107,9 +118,25 @@ export class ListaProductos implements OnInit {
 
     this.svc.actualizar(id, resto as any).subscribe({
       next: () => {
-        this.modalAbierto.set(false);
-        this.guardando.set(false);
-        this.cargar();
+        const file = this.selectedFile();
+        if (file) {
+          this.svc.subirImagen(id, file).subscribe({
+            next: () => {
+              this.modalAbierto.set(false);
+              this.guardando.set(false);
+              this.cargar();
+            },
+            error: () => {
+              alert('Actualizado pero falló al subir la imagen.');
+              this.guardando.set(false);
+              this.cargar();
+            }
+          });
+        } else {
+          this.modalAbierto.set(false);
+          this.guardando.set(false);
+          this.cargar();
+        }
       },
       error: () => this.guardando.set(false),
     });
