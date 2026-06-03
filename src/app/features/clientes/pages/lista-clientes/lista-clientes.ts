@@ -1,6 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { ClienteService } from '../../services/cliente';
 import { Cliente } from '../../../../shared/interfaces/cliente.interface';
 import { Table }   from '../../../../shared/components/table/table';
@@ -10,7 +9,7 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 @Component({
   selector: 'app-lista-clientes',
   standalone: true,
-  imports: [CommonModule, RouterLink, Table, Modal, ReactiveFormsModule],
+  imports: [CommonModule, Table, Modal, ReactiveFormsModule],
   templateUrl: './lista-clientes.html',
 })
 export class ListaClientes implements OnInit {

@@ -6,7 +6,6 @@ import { ProductoService } from '../../services/producto';
 import { ApiService }      from '../../../../core/services/api';
 import { Producto }        from '../../../../shared/interfaces/producto.interface';
 import { Categoria }       from '../../../../shared/interfaces/categoria.interface';
-import { Loading }         from '../../../../shared/components/loading/loading';
 import { Table }           from '../../../../shared/components/table/table';
 import { Modal }           from '../../../../shared/components/modal/modal';
 import { EMPAQUES }        from '../../../../shared/enums/empaques.enum';
@@ -14,7 +13,7 @@ import { EMPAQUES }        from '../../../../shared/enums/empaques.enum';
 @Component({
   selector: 'app-lista-productos',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, Loading, Table, Modal],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, Table, Modal],
   templateUrl: './lista-productos.html',
 })
 export class ListaProductos implements OnInit {

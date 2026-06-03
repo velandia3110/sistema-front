@@ -4,7 +4,6 @@ import { forkJoin, of } from 'rxjs';
 
 import { ReporteService, ClienteFrecuente } from '../../services/reporte';
 import { Table } from '../../../../shared/components/table/table';
-import { Loading } from '../../../../shared/components/loading/loading';
 
 import { LucideAngularModule } from 'lucide-angular';
 import { Trophy } from 'lucide-angular';
@@ -12,7 +11,7 @@ import { Trophy } from 'lucide-angular';
 @Component({
   selector: 'app-clientes-frecuentes',
   standalone: true,
-  imports: [CommonModule, Table, Loading, LucideAngularModule],
+  imports: [CommonModule, Table, LucideAngularModule],
   templateUrl: './clientes-frecuentes.html',
 })
 export class ClientesFrecuentes implements OnInit {

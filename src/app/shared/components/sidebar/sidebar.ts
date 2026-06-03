@@ -8,7 +8,8 @@ import {
   Users,
   Factory,
   ShoppingCart,
-  LineChart
+  LineChart,
+  ShoppingBag,
 } from 'lucide';
 
 
@@ -34,6 +35,7 @@ export class Sidebar {
     { label: 'Clientes', path: '/clientes', icon: Users },
     { label: 'Proveedores', path: '/proveedores', icon: Factory },
     { label: 'Ventas', path: '/ventas/crear', icon: ShoppingCart },
+    { label: 'Compras', path: '/compras', icon: ShoppingBag },
     {
       label: 'Reportes', path: '', icon: LineChart,
       children: [

@@ -38,7 +38,7 @@ export class CrearProducto implements OnInit {
     codigo:             [{ value: '', disabled: true }],
     nombre:             ['', Validators.required],
     peso:               [null as number | null, [Validators.required, Validators.min(0.001)]],
-    cantidadAlmacenada: [0,  [Validators.required, Validators.min(0)]],
+    cantidadAlmacenada: [0],
     tipoEmpaque:        ['cartón', Validators.required],
     precioUnitario:     [null as number | null, [Validators.required, Validators.min(0)]],
     categoriaId:        [null as number | null, Validators.required],

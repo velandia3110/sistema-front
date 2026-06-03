@@ -40,6 +40,18 @@ export const routes: Routes = [
           import('./features/proveedores/pages/lista-proveedores/lista-proveedores').then(m => m.ListaProveedores)
       },
 
+      // Compras
+      {
+        path: 'compras',
+        loadComponent: () =>
+          import('./features/compras/pages/lista-compras/lista-compras').then(m => m.ListaCompras)
+      },
+      {
+        path: 'compras/crear',
+        loadComponent: () =>
+          import('./features/compras/pages/crear-compra/crear-compra').then(m => m.CrearCompra)
+      },
+
       // Ventas
       {
         path: 'ventas/crear',
